@@ -28,7 +28,7 @@ resolution: '1920x1080'
 ytb_resolution: '1080'
 
 subtitle:
-  target_font_size: 16
+  target_font_size: 14
   source_font_size: 8
 
 # * Summary length, set low to 2k if using local LLM

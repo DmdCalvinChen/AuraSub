@@ -6,7 +6,7 @@ import concurrent.futures
 from core.translate_once import translate_lines
 from core.step4_1_summarize import search_things_to_note_in_prompt
 from core.step8_1_gen_audio_task import check_len_then_trim
-from core.step6_generate_final_timeline import align_timestamp
+from core.step6_generate_final_timeline import align_timestamp, format_translation_text
 from core.config_utils import load_key
 from rich.console import Console
 from rich.panel import Panel
@@ -115,7 +115,8 @@ def translate_all():
         elif best_match[1] < 1.0:
             console.print(f"[yellow]Warning: Similar match found (chunk {i}, similarity: {best_match[1]:.3f})[/yellow]")
 
-        trans_text.extend(best_match[0][2].split('\n'))
+        formatted_lines = [format_translation_text(l) for l in best_match[0][2].split('\n')]
+        trans_text.extend(formatted_lines)
 
     # Trim long translation text
     df_text = pd.read_excel(CLEANED_CHUNKS_FILE)
@@ -126,6 +127,7 @@ def translate_all():
     console.print(df_time)
     # apply check_len_then_trim to df_time['Translation'], only when duration > MIN_TRIM_DURATION.
     df_time['Translation'] = df_time.apply(lambda x: check_len_then_trim(x['Translation'], x['duration']) if x['duration'] > load_key("min_trim_duration") else x['Translation'], axis=1)
+    df_time['Translation'] = df_time['Translation'].apply(format_translation_text)
     console.print(df_time)
     
     df_time.to_excel(TRANSLATION_RESULTS_FILE, index=False)

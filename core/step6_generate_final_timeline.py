@@ -5,8 +5,54 @@ import re
 from rich.panel import Panel
 from rich.console import Console
 import autocorrect_py as autocorrect
+from core.config_utils import load_key
 
 console = Console()
+
+def format_translation_text(text: str, target_lang: str = None) -> str:
+    """
+    Mechanically format translated text:
+    - Replaces spaces with language-appropriate commas (Chinese '，', Japanese '、')
+    - Preserves internal spaces for Latin/numeric words (e.g. 'iPhone 16')
+    - Cleans duplicate or colliding punctuation marks
+    """
+    if not text or not isinstance(text, str):
+        return text
+        
+    if target_lang is None:
+        try:
+            target_lang = load_key("target_language") or "简体中文"
+        except Exception:
+            target_lang = "简体中文"
+            
+    lang_lower = str(target_lang).lower()
+    if "zh" in lang_lower or "中" in lang_lower:
+        comma = "，"
+    elif "ja" in lang_lower or "日" in lang_lower:
+        comma = "、"
+    else:
+        # For space-delimited languages, keep natural spaces
+        return text.strip()
+
+    s = text.strip()
+    # 1. Normalize multiple spaces to single space
+    s = re.sub(r"\s+", " ", s)
+    
+    # 2. Strip whitespace around existing punctuation marks
+    s = re.sub(r"\s*([，。！？；：、,!?;:])\s*", r"\1", s)
+    
+    # 3. Replace space between CJK characters with target comma using lookahead
+    cjk = r"[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u309f\u30a0-\u30ff]"
+    s = re.sub(f"({cjk}) (?={cjk})", f"\\1{comma}", s)
+    
+    # 4. Collapse consecutive duplicate commas and fix punctuation collisions
+    s = re.sub(r"[，,]{2,}", "，", s)
+    s = re.sub(r"[、]{2,}", "、", s)
+    s = re.sub(r"[。]{2,}", "。", s)
+    s = re.sub(r"[，、][。.]", "。", s)
+    s = re.sub(r"[。.]+[，、]", "。", s)
+    
+    return s.strip()
 
 CLEANED_CHUNKS_FILE = 'output/log/cleaned_chunks.xlsx'
 TRANSLATION_RESULTS_FILE = 'output/log/translation_results.xlsx'
@@ -146,10 +192,6 @@ def align_timestamp(df_text, df_translate, subtitle_output_configs: list, output
     # Convert start and end timestamps to SRT format
     df_trans_time['timestamp'] = df_trans_time['timestamp'].apply(lambda x: convert_to_srt_format(x[0], x[1]))
 
-    # Polish subtitles: replace punctuation in Translation if for_display
-    if for_display:
-        df_trans_time['Translation'] = df_trans_time['Translation'].apply(lambda x: re.sub(r'[，。]', ' ', x).strip())
-
     # Output subtitles 📜
     def generate_subtitle_string(df, columns):
         return ''.join([f"{i+1}\n{row['timestamp']}\n{row[columns[0]].strip()}\n{row[columns[1]].strip() if len(columns) > 1 else ''}\n\n" for i, row in df.iterrows()]).strip()
@@ -167,8 +209,9 @@ def align_timestamp(df_text, df_translate, subtitle_output_configs: list, output
 def clean_translation(x):
     if pd.isna(x):
         return ''
-    cleaned = str(x).strip('。').strip('，')
-    return autocorrect.format(cleaned)
+    cleaned = str(x).strip('。').strip('，').strip('、')
+    formatted = format_translation_text(cleaned)
+    return autocorrect.format(formatted)
 
 def align_timestamp_main():
     df_text = pd.read_excel(CLEANED_CHUNKS_FILE)
