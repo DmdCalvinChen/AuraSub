@@ -119,7 +119,7 @@ docker run -d -p 8501:8501 --gpus all aurasub
 
 ## 📄 许可证
 
-本项目采用 Apache 2.0 许可证，衷心感谢以下开源项目的贡献：
+本项目采用 **[MIT + No Capture 许可证 (MITNC-1.1)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)**（`LicenseRef-MITNC-1.1`，源码可用协议），上游项目 [VideoLingo](https://github.com/Huanshere/VideoLingo) 采用 Apache 2.0 许可证。衷心感谢以下开源项目的贡献：
 
 [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)
 

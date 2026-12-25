@@ -108,9 +108,11 @@ AuraSub 支持 OpenAI-Like 格式的 API 调用，用于驱动核心的语义切
 
 ## 📄 许可证与鸣谢
 
-本项目采用 **Apache 2.0 许可证** 开源。
+本项目采用 **[MIT + No Capture 许可证 (MITNC-1.1)](../LICENSE)**（`LicenseRef-MITNC-1.1`，源码可用协议，非 OSI 开源协议）。
 
-**AuraSub** 是基于原开源项目 [VideoLingo](https://github.com/Huanshere/VideoLingo) 的一次独立演进（Fork/Derivative Work）。原项目由 **Huanshere** 创立，我们在此向原作者表示最诚挚的感谢——是 VideoLingo 优秀的底层工程架构，孕育了如今以“专注语义与专业翻译”为核心理念的 AuraSub。
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+**AuraSub** 是基于原开源项目 [VideoLingo](https://github.com/Huanshere/VideoLingo) 的一次独立演进（Fork/Derivative Work）。原项目由 **Huanshere** 创立，采用 **Apache 2.0 许可证**。我们在此向原作者表示最诚挚的感谢——是 VideoLingo 优秀的底层工程架构，孕育了如今以“专注语义与专业翻译”为核心理念的 AuraSub。
 
 同时，衷心感谢以下开源项目为本工具底层能力提供的支持：
 [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)

@@ -111,9 +111,11 @@ AuraSub supports OpenAI-like API formats for reasoning and translation:
 
 ## 📄 License & Attribution
 
-This project is licensed under the **Apache 2.0 License**.
+This project is licensed under the **[MIT + No Capture License (MITNC-1.1)](LICENSE)** (`LicenseRef-MITNC-1.1`, source-available — not OSI Open Source).
 
-**AuraSub** is an independent, heavily refactored fork and evolution of [VideoLingo](https://github.com/Huanshere/VideoLingo), originally created by **Huanshere**. We sincerely thank the original author for the foundational engineering architecture, which made this semantic-focused evolution possible.
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+**AuraSub** is an independent, heavily refactored fork and evolution of [VideoLingo](https://github.com/Huanshere/VideoLingo), originally created by **Huanshere** under the **Apache 2.0 License**. We sincerely thank the original author for the foundational engineering architecture, which made this semantic-focused evolution possible.
 
 Special thanks to the following open-source projects for their underlying capabilities:
 [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)

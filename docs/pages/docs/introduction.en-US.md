@@ -118,7 +118,7 @@ For detailed installation, API configuration, and batch mode instructions, pleas
 
 ## 📄 License
 
-This project is licensed under the Apache 2.0 License. Special thanks to the following open source projects for their contributions:
+This project is licensed under the **[MIT + No Capture License (MITNC-1.1)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)** (`LicenseRef-MITNC-1.1`, source-available). Upstream [VideoLingo](https://github.com/Huanshere/VideoLingo) is licensed under the Apache 2.0 License. Special thanks to the following open source projects for their contributions:
 
 [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)
 
